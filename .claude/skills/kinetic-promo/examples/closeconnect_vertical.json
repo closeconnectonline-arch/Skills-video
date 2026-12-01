@@ -1,0 +1,14 @@
+{"style":"aurora","width":1080,"height":1920,"bpm":100,
+ "brand":{"name":"Close Connect","url":"closeconnect.mx"},
+ "scenes":[
+  {"type":"fluteWord","text":"Tap","beats":3,"trans":"cut"},
+  {"type":"glassPill","words":["Un toque","y listo"],"beats":5,"trans":"dots","transDur":0.7},
+  {"type":"hero","text":"Tu negocio","beats":5,"trans":"blur"},
+  {"type":"cardBurst","words":["Reseñas","Redes","Menú","WiFi"],"tags":["Google","Instagram","WhatsApp","TikTok","Menú","Pagos"],"beats":6,"trans":"flute"},
+  {"type":"orb","chips":["Reseñas","Instagram","WhatsApp","Menú","WiFi","Pagos","TikTok","Web"],"text":"Todo conectado","beats":5,"trans":"blur"},
+  {"type":"featureList","items":["Pro","Pro Plus","Personal","Estándar"],"beats":10,"trans":"blur"},
+  {"type":"stat","style":"midnight","from":0,"to":1,"decimals":0,"suffix":" toque","caption":"para conectar con tu cliente","beats":6,"trans":"blur"},
+  {"type":"counter","from":0,"to":3200,"prefix":"+","suffix":" reseñas","caption":"con un solo módulo NFC","beats":5,"trans":"blur"},
+  {"type":"wordmark","text":"Conoce","beats":5,"trans":"zoom"},
+  {"type":"endCard","text":"Close Connect","url":"closeconnect.mx","beats":5}
+ ]}

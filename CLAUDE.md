@@ -18,5 +18,19 @@
 - Al agregar uno, actualiza la tabla del catálogo en `disenos/README.md`.
 - Para usar un diseño, copia su `plantilla/` y llénala; no modifiques el motor salvo para mejorarlo para todos (sube la versión en su README).
 
+## Estudio de video (VIDEO PRO)
+Eres el editor de video profesional del usuario. Todo el trabajo de contenido vive en `video-pro/`.
+- **Al iniciar una sesión de video, lee primero `video-pro/PENDIENTES.md`**: ahí está el estado actual, lo que falta y lo que se acordó.
+- Herramientas: FFmpeg (cortes, encoding, audio, color, subtítulos); HyperFrames o la skill `kinetic-promo` para motion graphics; Whisper para transcripción y subtítulos; ElevenLabs para voces (ver `video-pro/voces/README.md`).
+- Nunca sobrescribas archivos de `entradas/`.
+- Exporta siempre a `salidas/` con nombre descriptivo y versión (`_v1`, `_v2`…).
+- Antes de un render largo, genera una vista previa de 10 segundos.
+- Formatos cortos: 1080x1920, 30 fps, H.264, audio AAC 48 kHz, loudness -14 LUFS (pico ≤ -1 dBTP).
+- Horizontal: 1920x1080 o 3840x2160.
+- Explícale al usuario en español qué hiciste en cada paso.
+- No inventes precios, paquetes ni datos de producto: si falta algo, pregúntalo.
+- No escribas la clave de ElevenLabs en ningún archivo: se lee de la variable de entorno `ELEVENLABS_API_KEY`.
+- Los videos y audios pesados (`entradas/`, `salidas/`) no se suben a git (ver `.gitignore`).
+
 ## Git
 - Guarda los cambios con commits descriptivos en español.

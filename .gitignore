@@ -1,0 +1,12 @@
+# Archivos pesados de video y audio: no se suben a git
+entradas/
+salidas/
+video-pro/**/*.mp4
+video-pro/**/*.mov
+video-pro/**/*.wav
+video-pro/**/*.mp3
+video-pro/**/*.m4a
+analisis/
+referencias/
+__pycache__/
+.env

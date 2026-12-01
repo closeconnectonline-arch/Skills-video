@@ -1,0 +1,258 @@
+{
+ "videos": [
+  {
+   "id": "v1_b4bcdf",
+   "fecha": "2026-11-30",
+   "fuente": "referencia v1 (repost TikTok de alianimator6)",
+   "estilo_hint": "aurora",
+   "meta": {
+    "width": 1024,
+    "height": 576,
+    "fps": 30.0,
+    "duration": 48.715011
+   },
+   "resumen": {
+    "calidad_fuente": {
+     "ok": false,
+     "avisos": [
+      "resolución baja (< 1080p): probable repost; los detalles finos (blur, grano, degradados) se pierden",
+      "bitrate bajo: compresión fuerte"
+     ]
+    },
+    "estilo": {
+     "fondo": "claro",
+     "luma_media": 202,
+     "saturacion_media": 39,
+     "paleta": [
+      {
+       "hex": "#FDFDFD",
+       "share": 0.624
+      },
+      {
+       "hex": "#110F19",
+       "share": 0.103
+      },
+      {
+       "hex": "#D2CBD4",
+       "share": 0.083
+      },
+      {
+       "hex": "#9394BC",
+       "share": 0.059
+      },
+      {
+       "hex": "#E2644E",
+       "share": 0.056
+      },
+      {
+       "hex": "#D753AE",
+       "share": 0.041
+      },
+      {
+       "hex": "#624D51",
+       "share": 0.034
+      }
+     ],
+     "acentos": [
+      "#E2644E",
+      "#D753AE",
+      "#110F19"
+     ]
+    },
+    "ritmo": {
+     "cambios_visuales": 26,
+     "segundos_por_cambio": 1.87,
+     "tipos_de_transicion": {
+      "zoom-in": 4,
+      "blur": 1,
+      "corte": 11,
+      "zoom-out": 5,
+      "desliza-arriba": 3,
+      "desliza-izquierda": 1,
+      "desliza-abajo": 1
+     },
+     "eventos_de_movimiento": 21,
+     "duracion_mediana_animacion_s": 0.5,
+     "easings": {
+      "inOutExpo": 5,
+      "inExpo": 3,
+      "outExpo": 2,
+      "inCubic": 2,
+      "outQuint": 2,
+      "outCubic": 2,
+      "inOutCubic": 2,
+      "linear": 1,
+      "spring": 1,
+      "outQuad": 1
+     },
+     "ajuste_medio": 0.92,
+     "metodos": {
+      "rastreo": 3,
+      "flujo (aprox.)": 18
+     },
+     "rebotes(resorte/outBack)": 1
+    },
+    "efectos_detectados_s": {
+     "desenfoque fuerte": 9.0,
+     "zoom radial": 9.0
+    },
+    "texto": {
+     "palabras_detectadas": 111,
+     "marca_de_agua_ignorada": [],
+     "titular_altura_mediana": 0.102,
+     "altura_texto_mediana": 0.049,
+     "altura_texto_max": 0.123,
+     "palabras_por_segundo": 2.28,
+     "separacion_entre_palabras_s": 0.0,
+     "proporcion_mayusculas": 0.02,
+     "texto_claro_sobre_oscuro": 0.33,
+     "tecleo_detectado_en": [
+      21.0
+     ],
+     "contador_detectado_en": []
+    },
+    "audio": {
+     "bpm": 172.3,
+     "beat_s": 0.348,
+     "lufs": -13.9,
+     "pico_dbfs": -0.0,
+     "graves_entran_en_s": 0.77,
+     "centroide_hz": 1532,
+     "golpes_subgrave": 15,
+     "silencios": 14,
+     "transientes_agudos": 76,
+     "sincronia_imagen_beat": 0.36,
+     "sincronia_al_azar": 0.39,
+     "sincronia_imagen_sonido": 0.43
+    }
+   },
+   "carpeta": "an/v1"
+  },
+  {
+   "id": "v2_46f16a",
+   "fecha": "2026-11-30",
+   "fuente": "referencia v2 (repost TikTok de alianimator6)",
+   "estilo_hint": "midnight",
+   "meta": {
+    "width": 1024,
+    "height": 576,
+    "fps": 30.0,
+    "duration": 31.067732
+   },
+   "resumen": {
+    "calidad_fuente": {
+     "ok": false,
+     "avisos": [
+      "resolución baja (< 1080p): probable repost; los detalles finos (blur, grano, degradados) se pierden",
+      "bitrate bajo: compresión fuerte"
+     ]
+    },
+    "estilo": {
+     "fondo": "oscuro",
+     "luma_media": 15,
+     "saturacion_media": 50,
+     "paleta": [
+      {
+       "hex": "#010001",
+       "share": 0.546
+      },
+      {
+       "hex": "#101017",
+       "share": 0.342
+      },
+      {
+       "hex": "#242341",
+       "share": 0.06
+      },
+      {
+       "hex": "#3B3E8E",
+       "share": 0.024
+      },
+      {
+       "hex": "#61595D",
+       "share": 0.012
+      },
+      {
+       "hex": "#92A1A7",
+       "share": 0.009
+      },
+      {
+       "hex": "#E9EBEC",
+       "share": 0.006
+      }
+     ],
+     "acentos": [
+      "#010001",
+      "#3B3E8E",
+      "#242341"
+     ]
+    },
+    "ritmo": {
+     "cambios_visuales": 18,
+     "segundos_por_cambio": 1.73,
+     "tipos_de_transicion": {
+      "desliza-arriba": 4,
+      "corte": 9,
+      "zoom-out": 1,
+      "desliza-izquierda": 3,
+      "giro": 1
+     },
+     "eventos_de_movimiento": 9,
+     "duracion_mediana_animacion_s": 0.52,
+     "easings": {
+      "outExpo": 3,
+      "inOutCubic": 2,
+      "inOutExpo": 2,
+      "outQuad": 1,
+      "inCubic": 1
+     },
+     "ajuste_medio": 0.83,
+     "metodos": {
+      "rastreo": 1,
+      "flujo (aprox.)": 8
+     },
+     "rebotes(resorte/outBack)": 0
+    },
+    "efectos_detectados_s": {
+     "zoom radial": 2.5,
+     "desenfoque fuerte": 1.0
+    },
+    "texto": {
+     "palabras_detectadas": 318,
+     "marca_de_agua_ignorada": [
+      "tiktok"
+     ],
+     "titular_altura_mediana": 0.043,
+     "altura_texto_mediana": 0.024,
+     "altura_texto_max": 0.064,
+     "palabras_por_segundo": 10.24,
+     "separacion_entre_palabras_s": 0.0,
+     "proporcion_mayusculas": 0.0,
+     "texto_claro_sobre_oscuro": 0.18,
+     "tecleo_detectado_en": [],
+     "contador_detectado_en": [
+      6.3,
+      17.0,
+      17.7,
+      18.0
+     ]
+    },
+    "audio": {
+     "bpm": 123.0,
+     "beat_s": 0.488,
+     "lufs": -8.9,
+     "pico_dbfs": 0.7,
+     "graves_entran_en_s": 0.07,
+     "centroide_hz": 1197,
+     "golpes_subgrave": 7,
+     "silencios": 0,
+     "transientes_agudos": 81,
+     "sincronia_imagen_beat": 0.19,
+     "sincronia_al_azar": 0.27,
+     "sincronia_imagen_sonido": 0.07
+    }
+   },
+   "carpeta": "an/v2"
+  }
+ ]
+}
