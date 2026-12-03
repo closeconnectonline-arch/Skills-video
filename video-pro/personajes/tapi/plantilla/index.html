@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapi · Estudio 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: estudio de animación de marca, nocturno y brillante, como la hoja de personaje de Tapi
+   IDEA: una hoja de personaje viva: el escenario es el render y el panel es el índice de la biblioteca
+   PICTURE: Tapi en 3D, grande, flotando sobre su brillo violeta
+   COLOUR and TYPE: noche #07051a, violeta #9a5cff, azul #4d7cff; Outfit
+   LAYOUT: escenario a la izquierda (60 %), biblioteca a la derecha; en móvil: título, escenario, biblioteca */
+:root{color-scheme:dark;--bg:#07051a;--panel:#0e0a26;--line:#2a2160;--ink:#ece9ff;--mute:#a39cd6;--vio:#9a5cff;--azul:#4d7cff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:14px;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-size:19px;letter-spacing:-.01em}
+.logo b{font-weight:700}.logo span{font-weight:400}
+.top h1{margin:0 0 0 auto;font-size:15px;font-weight:500;color:var(--mute);text-align:right}
+.top h1 strong{color:var(--ink);font-weight:600}
+</style>
+<header class="top">
+  <div class="logo"><svg width="22" height="22" viewBox="-1 -1 2 2" aria-hidden="true"><path d="M0-1Q.16-.16 1 0Q.16 .16 0 1Q-.16 .16-1 0Q-.16-.16 0-1Z" fill="#7b4dff"/></svg><b>Close</b><span>Connect</span></div>
+  <h1><strong>Tapi™</strong> · estudio de animación 3D</h1>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);min-height:calc(100vh - 58px)}
+.stage{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+#escena{position:relative;flex:1;min-height:420px;background:radial-gradient(ellipse at 50% 45%,#1a1040,#05040c 75%)}
+#escena.chroma{background:#00ff00}
+#escena.transp{background:repeating-conic-gradient(#1b1736 0 25%,#141029 0 50%) 0 0/22px 22px}
+.cargando{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.estado{position:absolute;left:14px;top:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.estado span{background:rgba(14,10,38,.72);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;color:var(--mute)}
+.estado span b{color:var(--ink);font-weight:500}
+.barra{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.barra input[type=range]{flex:1;accent-color:var(--vio);height:44px}
+.barra .t{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;white-space:nowrap;width:86px;text-align:right}
+.ico{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#15103a;display:grid;place-items:center;cursor:pointer}
+.ico:hover{border-color:var(--vio)}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.stage{border-right:0}#escena{min-height:62vh}.top h1{font-size:13px}}
+</style>
+<main class="grid">
+  <section class="stage">
+    <div id="escena"><div class="cargando" id="cargando">Cargando a Tapi…</div>
+      <div class="estado" id="estado"></div>
+    </div>
+    <div class="barra">
+      <button class="ico" id="play" aria-label="Pausar">❚❚</button>
+      <input type="range" id="linea" min="0" max="1000" value="0" aria-label="Línea de tiempo">
+      <span class="t" id="tiempo">0.00 / 0.00 s</span>
+    </div>
+  </section>
+
+<style>
+.panel{background:var(--panel);overflow:auto;max-height:calc(100vh - 58px);padding:6px 18px 24px}
+.panel h2{font-size:14px;font-weight:600;margin:20px 0 10px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.panel h2::before{content:"";width:9px;height:9px;background:var(--vio);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.panel h2 small{margin-left:auto;font-weight:400;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#130e33;cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#5b47b8}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#3b2a9e,#2a1d7a);border-color:var(--vio);box-shadow:0 0 14px rgba(154,92,255,.35)}
+.demo{width:100%;margin-top:14px;min-height:46px;border-radius:12px;border:0;background:linear-gradient(90deg,#6a3cff,#4d7cff);font-weight:600;cursor:pointer}
+.fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fila label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+select{min-height:42px;border-radius:10px;border:1px solid var(--line);background:#130e33;padding:0 10px;font-size:16px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--vio);background:#1b1450;cursor:pointer;font-weight:500}
+.btn:disabled{opacity:.6;cursor:progress}
+.nota{font-size:13px;color:var(--mute);margin:8px 0 0}
+pre{margin:8px 0 0;background:#06041a;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;line-height:1.5;color:#cfc7ff;white-space:pre-wrap}
+.copiar{float:right;margin:-2px 0 0 8px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#15103a;cursor:pointer;font-size:13px}
+</style>
+  <aside class="panel" aria-label="Biblioteca de Tapi">
+    <button class="demo" id="demo">▶ Ver demo: secuencia completa</button>
+    <h2>Acciones y movimientos <small id="nAcc"></small></h2><div class="chips" id="acciones"></div>
+    <h2>Interacciones</h2><div class="chips" id="interacciones"></div>
+    <h2>Expresiones <small>se suman a la acción</small></h2><div class="chips" id="expresiones"></div>
+    <h2>Vestuario y accesorios <small>combinables</small></h2><div class="chips" id="vestuarios"></div>
+    <h2>Vistas</h2><div class="chips" id="vistas"></div>
+    <h2>Exportar</h2>
+    <div class="fila">
+      <label>Formato<select id="formato"><option value="">Pantalla</option><option value="1080x1920">9:16 · 1080×1920</option><option value="1920x1080">16:9 · 1920×1080</option><option value="1080x1080">1:1 · 1080×1080</option></select></label>
+      <label>Fondo<select id="fondo"><option value="oscuro">Oscuro de marca</option><option value="transparente">Transparente (PNG)</option><option value="chroma">Chroma verde</option></select></label>
+    </div>
+    <div class="btns"><button class="btn" id="png">Capturar PNG</button><button class="btn" id="grabar">Grabar video</button></div>
+    <p class="nota" id="notaExp">El video dura lo que dura la acción. Para recortar en tu editor, usa fondo chroma verde.</p>
+    <h2>Código para usarlo</h2>
+    <pre id="codigo"></pre>
+  </aside>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(4,3,14,.82);display:none;place-items:center;padding:20px;z-index:9}
+.modal.on{display:grid}
+.modal .caja{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:min(720px,94vw);max-height:92vh;display:grid;gap:10px}
+.modal img,.modal video{max-width:100%;max-height:70vh;border-radius:10px;background:repeating-conic-gradient(#1b1736 0 25%,#141029 0 50%) 0 0/22px 22px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="caja"><div id="media"></div><p class="nota">Si no se descargó solo: clic derecho o mantén presionado → Guardar.</p><button class="btn" id="cerrar">Cerrar</button></div></div>
+
+<script type="module">
+import { crearTapi, ACCIONES, EXPRESIONES, VESTUARIOS, VISTAS } from '../motor/tapi.js';
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const q = new URLSearchParams(location.search);
+const est = { accion: q.get('accion') || 'flotar', expresion: q.get('expresion') || null, vestuario: (q.get('vestuario') || '').split(',').filter(Boolean), vista: q.get('vista') || 'tresCuartos', demo: false };
+if (!ACCIONES[est.accion]) est.accion = 'flotar';
+if (!VISTAS[est.vista]) est.vista = 'tresCuartos';
+const tapi = crearTapi($('#escena'), { accion: est.accion, vista: est.vista, vestuario: est.vestuario, fondo: q.get('fondo') || 'oscuro' });
+window.tapi = tapi;
+if (est.expresion) tapi.expresion(est.expresion);
+$('#cargando').remove();
+if (q.get('ui') === '0') { document.querySelector('.top').remove(); document.querySelector('.panel').remove(); document.querySelector('.barra').remove(); document.querySelector('.grid').style.cssText = 'display:block;height:100vh'; $('#escena').style.height = '100vh'; $('#estado').remove(); }
+if (q.get('formato')) { const [w, h] = q.get('formato').split('x').map(Number); tapi.formatoSalida(w, h); }
+
+const DEMO = [
+  { accion: 'aparecer' }, { accion: 'saludar', expresion: 'feliz' }, { accion: 'usarNFC', dur: 2.6 },
+  { accion: 'curioso' }, { accion: 'celebrar' }, { accion: 'bailar', dur: 2.4 }, { accion: 'darLike' }, { accion: 'desaparecer' },
+];
+
+const chips = (id, obj, filtro, activo, click) => {
+  const el = $(id);
+  el.innerHTML = Object.entries(obj).filter(([k, v]) => filtro(k, v)).map(([k, v]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${activo(k)}">${esc(v.nombre ?? v)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if (b) { click(b.dataset.k); pintar(); } };
+};
+function pintar() {
+  chips('#acciones', ACCIONES, (k, v) => v.grupo !== 'interacciones', k => !est.demo && est.accion === k, k => { est.demo = false; est.accion = k; est.expresion = null; tapi.expresion(null).reproducir(k); });
+  chips('#interacciones', ACCIONES, (k, v) => v.grupo === 'interacciones', k => !est.demo && est.accion === k, k => { est.demo = false; est.accion = k; est.expresion = null; tapi.expresion(null).reproducir(k); });
+  chips('#expresiones', { auto: 'Automática', ...EXPRESIONES }, () => true, k => (k === 'auto' ? !est.expresion : est.expresion === k), k => { est.expresion = k === 'auto' ? null : k; tapi.expresion(est.expresion); });
+  chips('#vestuarios', { ninguno: 'Ninguno', ...VESTUARIOS }, () => true, k => (k === 'ninguno' ? !est.vestuario.length : est.vestuario.includes(k)), k => {
+    if (k === 'ninguno') est.vestuario = [];
+    else if (est.vestuario.includes(k)) est.vestuario = est.vestuario.filter(x => x !== k);
+    else est.vestuario = [...est.vestuario.filter(x => !(['navideno', 'halloween', 'gamer', 'verano', 'geek', 'deportivo'].includes(x) && ['navideno', 'halloween', 'gamer', 'verano', 'geek', 'deportivo'].includes(k))), k];
+    tapi.vestuario(est.vestuario);
+  });
+  chips('#vistas', VISTAS, () => true, k => est.vista === k, k => { est.vista = k; tapi.vista(k); });
+  $('#nAcc').textContent = Object.keys(ACCIONES).length + ' animaciones';
+  const nom = est.demo ? 'Demo' : ACCIONES[est.accion].nombre;
+  $('#estado').innerHTML = [['Acción', nom], ['Expresión', est.expresion ? EXPRESIONES[est.expresion] : 'automática'], ['Vestuario', est.vestuario.map(v => VESTUARIOS[v].nombre).join(' + ') || 'ninguno'], ['Vista', VISTAS[est.vista].nombre]].map(([a, b]) => `<span>${a}: <b>${esc(b)}</b></span>`).join('');
+  const L = [`import { crearTapi } from './motor/tapi.js';`, `const tapi = crearTapi(document.querySelector('#escena'));`];
+  if (est.demo) L.push(`tapi.secuencia(${JSON.stringify(DEMO).replace(/"(\w+)":/g, '$1:').replace(/"/g, "'").replace(/\},\{/g, '},\n  {')}, { bucle: true });`);
+  else L.push(`tapi.reproducir('${est.accion}');`);
+  if (est.expresion) L.push(`tapi.expresion('${est.expresion}');`);
+  if (est.vestuario.length) L.push(`tapi.vestuario(${JSON.stringify(est.vestuario).replace(/"/g, "'")});`);
+  if (est.vista !== 'tresCuartos') L.push(`tapi.vista('${est.vista}');`);
+  $('#codigo').innerHTML = `<button class="copiar" id="copiar">Copiar</button>` + esc(L.join('\n'));
+  $('#copiar').onclick = async () => { try { await navigator.clipboard.writeText(L.join('\n')); $('#copiar').textContent = 'Copiado'; } catch { $('#copiar').textContent = 'Selecciona y copia'; } };
+}
+pintar();
+
+$('#demo').onclick = () => { est.demo = true; est.expresion = null; tapi.expresion(null).secuencia(DEMO, { bucle: true }); pintar(); };
+
+// línea de tiempo
+const linea = $('#linea'); let arrastrando = false;
+linea.addEventListener('pointerdown', () => { arrastrando = true; tapi.pausar(); });
+linea.addEventListener('input', () => tapi.irA(linea.value / 1000 * tapi.duracion));
+window.addEventListener('pointerup', () => { if (arrastrando) { arrastrando = false; if (!pausado) tapi.reanudar(); } });
+let pausado = false;
+$('#play').onclick = () => { pausado = !pausado; pausado ? tapi.pausar() : tapi.reanudar(); $('#play').textContent = pausado ? '▶' : '❚❚'; $('#play').setAttribute('aria-label', pausado ? 'Reproducir' : 'Pausar'); };
+(function reloj() {
+  requestAnimationFrame(reloj);
+  const d = tapi.duracion || 1; let lt = (tapi.tiempo - tapi._seqInicio); lt = tapi._seqBucle ? ((lt % d) + d) % d : Math.min(lt, d);
+  if (!arrastrando) linea.value = Math.round(lt / d * 1000);
+  $('#tiempo').textContent = `${lt.toFixed(2)} / ${d.toFixed(2)} s`;
+})();
+
+// exportar
+const escena = $('#escena');
+$('#fondo').value = tapi.modoFondo;
+const fondoCss = () => { escena.classList.toggle('chroma', tapi.modoFondo === 'chroma'); escena.classList.toggle('transp', tapi.modoFondo === 'transparente'); };
+fondoCss();
+$('#fondo').onchange = e => { tapi.fondo(e.target.value); fondoCss(); };
+$('#formato').onchange = e => { const v = e.target.value; if (!v) tapi.formatoSalida(null); else { const [w, h] = v.split('x').map(Number); tapi.formatoSalida(w, h); } };
+const mostrar = (url, tipo, nombre) => {
+  $('#media').innerHTML = tipo === 'img' ? `<img alt="Captura de Tapi" src="${url}">` : `<video src="${url}" controls autoplay loop playsinline muted></video>`;
+  $('#modal').classList.add('on');
+  guardar(url, nombre);
+};
+// Descarga: dentro de Claude usa el permiso de descargas; en una página normal, un enlace.
+const dlCap = window.claude?.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+async function aBlob(url) {
+  if (url.startsWith('data:')) { const [h, b64] = url.split(','); const bin = atob(b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return new Blob([u8], { type: h.slice(5).split(';')[0] }); }
+  return ultimoBlob;
+}
+let ultimoBlob = null;
+async function guardar(url, nombre) {
+  const dl = await dlCap;
+  if (dl) { try { await dl.save({ filename: nombre, data: await aBlob(url) }); } catch {} return; }
+  try { const a = document.createElement('a'); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); } catch {}
+}
+$('#cerrar').onclick = () => $('#modal').classList.remove('on');
+const nombreBase = () => `tapi_${est.demo ? 'demo' : est.accion}${est.vestuario.length ? '_' + est.vestuario.join('-') : ''}`;
+$('#png').onclick = () => mostrar(tapi.capturarPNG(), 'img', nombreBase() + '.png');
+$('#grabar').onclick = async () => {
+  const b = $('#grabar'); b.disabled = true; b.textContent = `Grabando ${tapi.duracion.toFixed(1)} s…`;
+  try { const blob = await tapi.grabar(); ultimoBlob = blob; const ext = blob.type.includes('mp4') ? 'mp4' : 'webm'; mostrar(URL.createObjectURL(blob), 'video', `${nombreBase()}_v1.${ext}`); }
+  catch (e) { $('#notaExp').textContent = 'Este navegador no permite grabar el lienzo. Usa Chrome o Edge en computadora.'; }
+  b.disabled = false; b.textContent = 'Grabar video';
+};
+}
+</script>
+</body>
+</html>
