@@ -31,6 +31,8 @@ video-pro/
 ├── guiones/
 │   ├── _plantilla.md
 │   └── mes-01/
+├── personajes/
+│   └── tapi/               ← Tapi™ en 3D: motor, biblioteca de animaciones y estudio
 ├── voces/                  ← configuración y script de ElevenLabs
 └── videos/mes-01/          ← proyectos de video (sin MP4 pesados)
 ```

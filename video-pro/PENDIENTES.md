@@ -21,6 +21,7 @@ Flujo acordado:
 - [x] Skill `kinetic-promo` (motor de motion graphics + sound design) copiada a `.claude/skills/kinetic-promo/`.
 - [x] Reglas de video del proyecto agregadas al `CLAUDE.md` raíz.
 - [x] ElevenLabs probado: la API funciona con el modelo `eleven_multilingual_v2` (ver `voces/README.md`).
+- [x] Tapi™ en 3D (`personajes/tapi/`): motor three.js con 26 animaciones, 18 expresiones, 9 vestuarios y estudio de exportación (2026-12-03).
 - [x] Inventario de lo que ya dice el sitio oficial sobre productos, soluciones e industrias (`productos/` e `investigacion/industrias/`).
 
 ## Preguntas abiertas para el usuario
